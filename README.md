@@ -64,14 +64,14 @@ A ferramenta concentra-se na **equivalência semântica de políticas ordenadas 
 | Relatórios | Texto legível, JSON, SARIF 2.1.0 | Ordenados, determinísticos, SHA-256 no JSON da análise |
 | Guardas de recursos | Limites de input e fragmentos | Se esgotado, **INCONCLUSIVO / exit 3** |
 | CI | Testes e smoke em 3 sistemas e 3 versões Python | O workflow remoto requer execução no GitHub |
-| Release | Workflow após CI bem-sucedida na `main` | Publica `v1.0.0` somente se ainda não existir |
+| Release | Workflow de manutenção após CI bem-sucedida na `main` | Preserva tags e releases existentes; consulte [releases](https://github.com/felipewatter/fenceproof/releases) |
 
 **Stack:** Python 3.11+, biblioteca padrão em runtime, tipagem, `dataclasses`, `ipaddress`, `argparse`, `unittest`. Nenhum serviço externo é necessário para analisar uma política.
 
 ## Demonstração rápida
 
 ```bash
-# Clonar depois que o repositório estiver publicado:
+# Clonar o repositório público:
 git clone https://github.com/felipewatter/fenceproof.git
 cd fenceproof
 
@@ -261,7 +261,7 @@ FP004 analisa apenas as portas 22, 23, 3389, 3306, 5432, 6379 e 9200 e IPs públ
 Os workflows em `.github/workflows/` usam ações fixadas em commits SHA e permissões mínimas por job:
 
 - **`ci.yml`:** matriz Python 3.11/3.12/3.13 × Ubuntu/Windows/macOS; compilação, 43 testes, smoke da política segura e geração/parse de SARIF.
-- **`release.yml`:** observa apenas CI concluída com sucesso para `push` na branch `main`, do mesmo repositório. Publica a release `v1.0.0` com as notas de `RELEASE_NOTES.md`, um ZIP do código e seu SHA-256, se ela ainda não existir. Exige que o GitHub Actions esteja habilitado e que o token do workflow tenha permissão `contents: write` (declarada no job).
+- **`publish-v1.0.1.yml`:** workflow de manutenção que exige CI aprovada no `main` do mesmo repositório, valida o commit e a versão do pacote, gera wheel e sdist com `SHA256SUMS` e não altera uma release existente. A publicação usa `contents: write` apenas no job dedicado.
 - **`dependabot.yml`:** propõe revisões mensais das referências de GitHub Actions.
 
 ### Uso em outro repositório como policy gate
