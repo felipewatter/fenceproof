@@ -1,4 +1,4 @@
-name: Release validated v1.0.1
+name: Release validated v1.0.2
 on:
   workflow_run:
     workflows: ['CI']
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fenceproof-release-v1.0.1
+  group: fenceproof-release-v1.0.2
   cancel-in-progress: false
 jobs:
   publish:
@@ -38,14 +38,14 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
-          if gh release view v1.0.1 --repo "$GH_REPO" >/dev/null 2>&1; then
+          if gh release view v1.0.2 --repo "$GH_REPO" >/dev/null 2>&1; then
             echo 'Release already exists; not modifying it.'
             echo 'publish=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
-          test "$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")" = '1.0.1'
-          if git ls-remote --tags origin refs/tags/v1.0.1 | grep -q .; then
+          test "$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")" = '1.0.2'
+          if git ls-remote --tags origin refs/tags/v1.0.2 | grep -q .; then
             echo 'Existing tag without matching published release; refusing to move or reuse it.'
             exit 1
           fi
@@ -70,14 +70,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view v1.0.1 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
+          if gh release view v1.0.2 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
           {
-            echo '# FenceProof v1.0.1'
+            echo '# FenceProof v1.0.2'
             echo
-            echo 'Validated updates since v1.0.0:'
-            git log --format='- %s (%h)' v1.0.0..HEAD
+            echo 'Validated updates since v1.0.1:'
+            git log --format='- %s (%h)' v1.0.1..HEAD
           } > release-notes.txt
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
-          gh release create v1.0.1 release-assets/* --repo "$GH_REPO" \
-            --target "$TESTED_SHA" --title 'FenceProof v1.0.1' \
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
+          gh release create v1.0.2 release-assets/* --repo "$GH_REPO" \
+            --target "$TESTED_SHA" --title 'FenceProof v1.0.2' \
             --notes-file release-notes.txt --latest

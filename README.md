@@ -261,7 +261,7 @@ FP004 analisa apenas as portas 22, 23, 3389, 3306, 5432, 6379 e 9200 e IPs públ
 Os workflows em `.github/workflows/` usam ações fixadas em commits SHA e permissões mínimas por job:
 
 - **`ci.yml`:** matriz Python 3.11/3.12/3.13 × Ubuntu/Windows/macOS; compilação, 43 testes, smoke da política segura e geração/parse de SARIF.
-- **`publish-v1.0.1.yml`:** workflow de manutenção que exige CI aprovada no `main` do mesmo repositório, valida o commit e a versão do pacote, gera wheel e sdist com `SHA256SUMS` e não altera uma release existente. A publicação usa `contents: write` apenas no job dedicado.
+- **`publish-v1.0.2.yml`:** workflow de manutenção que exige CI aprovada no `main` do mesmo repositório, valida o commit e a versão do pacote, gera wheel e sdist com `SHA256SUMS` e não altera uma release existente. A publicação usa `contents: write` apenas no job dedicado.
 - **`dependabot.yml`:** propõe revisões mensais das referências de GitHub Actions.
 
 ### Uso em outro repositório como policy gate

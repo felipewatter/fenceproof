@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## [1.0.2] - 2026-12-03
+
+- Align documentation, package version and immutable publication workflow; no ACL engine changes.
+
 ## [1.0.0] — 2026-11-01
 
 ### Implementado
